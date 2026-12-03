@@ -44,11 +44,11 @@ export default async function ProductsPage({
         <form method="GET" className="bg-white rounded-2xl shadow-xl shadow-indigo-100/50 p-4 sm:p-5 mb-10">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
             <div className="relative md:col-span-2">
-              <Search className="absolute left-3 top-3 w-5 h-5 text-gray-400" />
-              <input type="text" name="search" defaultValue={search} placeholder="Search products..." className="w-full bg-gray-50 border-0 rounded-xl py-3 pl-10 pr-3 text-sm focus:ring-2 focus:ring-indigo-500" />
+              <Search className="absolute left-3.5 top-3.5 w-5 h-5 text-gray-500" />
+              <input type="text" name="search" defaultValue={search} placeholder="Search products..." className="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 pl-11 pr-4 text-sm text-gray-900 placeholder-gray-500 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
             </div>
-            <input type="number" name="min_price" defaultValue={minPrice} placeholder="Min price" className="bg-gray-50 border-0 rounded-xl px-3 py-3 text-sm focus:ring-2 focus:ring-indigo-500" />
-            <input type="number" name="max_price" defaultValue={maxPrice} placeholder="Max price" className="bg-gray-50 border-0 rounded-xl px-3 py-3 text-sm focus:ring-2 focus:ring-indigo-500" />
+            <input type="number" name="min_price" defaultValue={minPrice} placeholder="Min price" className="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-500 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+            <input type="number" name="max_price" defaultValue={maxPrice} placeholder="Max price" className="bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-500 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
           </div>
           <button type="submit" className="mt-3 w-full sm:w-auto bg-gray-900 text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-indigo-600 transition-colors flex items-center justify-center gap-2">
             <SlidersHorizontal className="w-4 h-4" /> Apply filters
