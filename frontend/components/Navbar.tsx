@@ -8,8 +8,8 @@ import { useRouter } from 'next/navigation';
 
 export default function Navbar() {
   const items = useCartStore((state) => state.items);
-  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const [token, setToken] = useState<string | null>(null);
+  const totalItems = token ? items.reduce((sum, item) => sum + item.quantity, 0) : 0;
   const router = useRouter();
 
   useEffect(() => {
