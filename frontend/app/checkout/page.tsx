@@ -13,6 +13,23 @@ export default function CheckoutPage() {
   const [shippingCost, setShippingCost] = useState(20000);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      setIsLoggedIn(false);
+    }
+  }, []);
+
+  if (!isLoggedIn) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-12 text-center">
+        <h1 className="text-2xl font-bold mb-4">Please Login to Continue</h1>
+        <a href="/login" className="bg-blue-600 text-white px-6 py-2 rounded inline-block">Login Now</a>
+      </div>
+    );
+  }
 
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const total = subtotal + shippingCost;

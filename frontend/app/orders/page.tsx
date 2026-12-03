@@ -5,8 +5,14 @@ import { useEffect, useState } from 'react';
 export default function OrdersPage() {
   const [orders, setOrders] = useState<any[]>([]);
   const [error, setError] = useState('');
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
 
   useEffect(() => {
+    if (!localStorage.getItem('token')) {
+      setIsLoggedIn(false);
+      return;
+    }
+
     const loadOrders = async () => {
       const token = localStorage.getItem('token');
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
@@ -23,6 +29,15 @@ export default function OrdersPage() {
 
     loadOrders();
   }, []);
+
+  if (!isLoggedIn) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-12 text-center">
+        <h1 className="text-2xl font-bold mb-4">Please Login to View Orders</h1>
+        <a href="/login" className="bg-blue-600 text-white px-6 py-2 rounded inline-block">Login Now</a>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
