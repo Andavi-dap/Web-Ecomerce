@@ -36,7 +36,7 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 Route::get('/products', [ProductController::class, 'index']);
-Route::get('/products/{product}', [ProductController::class, 'show']);
+Route::get('/products/{product:slug}', [ProductController::class, 'show']);
 Route::get('/shipping/provinces', [ShippingController::class, 'provinces']);
 Route::get('/shipping/cities', [ShippingController::class, 'cities']);
 Route::post('/shipping/cost', [ShippingController::class, 'cost']);

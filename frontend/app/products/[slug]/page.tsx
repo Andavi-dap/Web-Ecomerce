@@ -4,10 +4,9 @@ import AddToCartButton from '@/components/AddToCartButton';
 const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
 async function getProduct(slug: string) {
-  const res = await fetch(`${apiUrl}/products`, { cache: 'no-store' });
-  const data = await res.json();
-  const product = (data.data || []).find((p: any) => p.slug === slug);
-  return product || null;
+  const res = await fetch(`${apiUrl}/products/${slug}`, { cache: 'no-store' });
+  if (!res.ok) return null;
+  return res.json();
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
