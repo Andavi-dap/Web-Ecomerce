@@ -1,8 +1,10 @@
 import { notFound } from 'next/navigation';
 import AddToCartButton from '@/components/AddToCartButton';
 
+const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
+
 async function getProduct(slug: string) {
-  const res = await fetch(`http://localhost:8000/api/products`, { cache: 'no-store' });
+  const res = await fetch(`${apiUrl}/products`, { cache: 'no-store' });
   const data = await res.json();
   const product = (data.data || []).find((p: any) => p.slug === slug);
   return product || null;

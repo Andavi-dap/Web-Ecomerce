@@ -17,7 +17,8 @@ export default async function ProductsPage({
   if (maxPrice) query.append('max_price', maxPrice);
   query.append('page', page);
 
-  const res = await fetch(`http://localhost:8000/api/products?${query.toString()}`, {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
+  const res = await fetch(`${apiUrl}/products?${query.toString()}`, {
     cache: 'no-store',
   });
   const data = await res.json();

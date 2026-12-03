@@ -2,10 +2,11 @@
 
 namespace App\Jobs;
 
+use App\Mail\InvoiceMail;
 use App\Models\Order;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class SendInvoiceEmail implements ShouldQueue
 {
@@ -26,7 +27,7 @@ class SendInvoiceEmail implements ShouldQueue
      */
     public function handle(): void
     {
-        // Simulate sending email invoice
-        Log::info("Sending invoice email for Order #{$this->order->id} to User ID: {$this->order->user_id}");
+        $this->order->loadMissing('user');
+        Mail::to($this->order->user->email)->send(new InvoiceMail($this->order));
     }
 }
