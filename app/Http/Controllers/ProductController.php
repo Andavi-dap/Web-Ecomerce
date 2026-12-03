@@ -4,37 +4,42 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Product::with('category');
+        $cacheKey = 'products:'.md5($request->fullUrl());
 
-        if ($request->has('category_id')) {
-            $query->where('category_id', $request->category_id);
-        }
+        return response()->json(Cache::remember($cacheKey, now()->addMinutes(10), function () use ($request) {
+            $query = Product::with('category');
 
-        if ($request->has('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('slug', 'like', "%{$search}%");
-            });
-        }
+            if ($request->has('category_id')) {
+                $query->where('category_id', $request->category_id);
+            }
 
-        if ($request->has('min_price')) {
-            $query->where('price', '>=', $request->min_price);
-        }
+            if ($request->has('search')) {
+                $search = $request->search;
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('slug', 'like', "%{$search}%");
+                });
+            }
 
-        if ($request->has('max_price')) {
-            $query->where('price', '<=', $request->max_price);
-        }
+            if ($request->has('min_price')) {
+                $query->where('price', '>=', $request->min_price);
+            }
 
-        $perPage = $request->get('per_page', 15);
+            if ($request->has('max_price')) {
+                $query->where('price', '<=', $request->max_price);
+            }
 
-        return response()->json($query->paginate($perPage));
+            $perPage = $request->get('per_page', 15);
+
+            return $query->paginate($perPage);
+        }));
     }
 
     public function store(Request $request)
@@ -50,6 +55,7 @@ class ProductController extends Controller
         $validated['slug'] = Str::slug($validated['name']);
 
         $product = Product::create($validated);
+        Cache::flush();
 
         return response()->json([
             'message' => 'Product created successfully',
@@ -77,6 +83,7 @@ class ProductController extends Controller
         }
 
         $product->update($validated);
+        Cache::flush();
 
         return response()->json([
             'message' => 'Product updated successfully',
