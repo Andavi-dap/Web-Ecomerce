@@ -89,12 +89,12 @@ export default function CheckoutPage() {
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <h2 className="text-lg font-bold text-gray-900 mb-4">Shipping Information</h2>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Delivery Address</label>
-                <textarea required value={address} onChange={(e) => setAddress(e.target.value)} className="w-full bg-gray-50 border-0 rounded-xl p-3 text-sm focus:ring-2 focus:ring-indigo-500" rows={4} placeholder="Enter full delivery address..." />
+                <label className="block text-sm font-semibold text-gray-900 mb-2">Delivery Address</label>
+                <textarea required value={address} onChange={(e) => setAddress(e.target.value)} className="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm text-gray-900 placeholder-gray-500 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" rows={4} placeholder="Enter full delivery address..." />
               </div>
               <div className="mt-4">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Courier Service</label>
-                <select value={shippingCost} onChange={(e) => setShippingCost(Number(e.target.value))} className="w-full bg-gray-50 border-0 rounded-xl p-3 text-sm focus:ring-2 focus:ring-indigo-500">
+                <label className="block text-sm font-semibold text-gray-900 mb-2">Courier Service</label>
+                <select value={shippingCost} onChange={(e) => setShippingCost(Number(e.target.value))} className="w-full bg-gray-50 border border-gray-300 rounded-xl p-3 text-sm text-gray-900 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                   <option value={20000}>JNE Regular - Rp 20.000</option>
                   <option value={45000}>JNE YES - Rp 45.000</option>
                 </select>
@@ -114,10 +114,10 @@ export default function CheckoutPage() {
                   <div key={item.id} className="flex justify-between items-center text-sm">
                     <div>
                       <p className="font-semibold text-gray-900">{item.name}</p>
-                      <p className="text-xs text-gray-500">Qty: {item.quantity}</p>
+                      <p className="text-xs font-medium text-gray-600">Qty: {item.quantity}</p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-bold">Rp {(item.price * item.quantity).toLocaleString('id-ID')}</span>
+                      <span className="font-bold text-gray-900">Rp {(item.price * item.quantity).toLocaleString('id-ID')}</span>
                       <button type="button" onClick={() => removeItem(item.id)} className="text-rose-500 hover:text-rose-700"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   </div>
@@ -125,8 +125,8 @@ export default function CheckoutPage() {
               </div>
 
               <div className="border-t pt-4 space-y-2 text-sm">
-                <div className="flex justify-between text-gray-600"><span>Subtotal</span><span>Rp {subtotal.toLocaleString('id-ID')}</span></div>
-                <div className="flex justify-between text-gray-600"><span>Shipping</span><span>Rp {shippingCost.toLocaleString('id-ID')}</span></div>
+                <div className="flex justify-between text-gray-900 font-medium"><span>Subtotal</span><span>Rp {subtotal.toLocaleString('id-ID')}</span></div>
+                <div className="flex justify-between text-gray-900 font-medium"><span>Shipping</span><span>Rp {shippingCost.toLocaleString('id-ID')}</span></div>
                 <div className="flex justify-between font-bold text-lg text-gray-900 pt-2 border-t"><span>Total</span><span>Rp {total.toLocaleString('id-ID')}</span></div>
               </div>
             </div>
